@@ -1,0 +1,15 @@
+{
+  "name": "dat-viet-hai",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node build-langs.mjs",
+    "test": "node test-site.mjs",
+    "preview": "node preview.mjs"
+  },
+  "devDependencies": {
+    "puppeteer": "25.0.4"
+  }
+}

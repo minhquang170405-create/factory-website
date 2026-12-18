@@ -1,13 +1,7 @@
-// Prerender the EN / JA / zh-Hant / zh-Hans static pages from the root (vi) index.html.
-// Usage: start `node serve.mjs` first, then run `node build-langs.mjs`.
-// Output: en/index.html, ja/index.html, zh-hant/index.html, zh-hans/index.html
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-
-const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const PUPPETEER_ENTRY = 'C:/Users/minhq/node_modules/puppeteer/lib/puppeteer/puppeteer.js';
-const { default: puppeteer } = await import(pathToFileURL(PUPPETEER_ENTRY).href);
+// Render the four static translations from index.html with no live network requests.
+import fs from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { openBrowser } from './dev-browser.mjs';
 
 const SITE = 'https://datviet2.info';
 
@@ -102,53 +96,66 @@ const LANGS = {
   },
 };
 
-const browser = await puppeteer.launch({ headless: true });
-const page = await browser.newPage();
-
-for (const [lang, cfg] of Object.entries(LANGS)) {
-  await page.goto('http://localhost:3000/', { waitUntil: 'networkidle0', timeout: 60000 });
-  await page.evaluate((lang, cfg) => {
-    setLang(lang);
-    // Per-language head
-    document.title = cfg.title;
-    document.querySelector('meta[name="description"]').setAttribute('content', cfg.description);
-    document.querySelector('link[rel="canonical"]').setAttribute('href', cfg.canonical);
-    document.querySelector('meta[property="og:title"]').setAttribute('content', cfg.ogTitle);
-    document.querySelector('meta[property="og:description"]').setAttribute('content', cfg.ogDescription);
-    document.querySelector('meta[property="og:url"]').setAttribute('content', cfg.canonical);
-    document.querySelector('meta[property="og:locale"]').setAttribute('content', cfg.ogLocale);
-    // Per-language JSON-LD
-    const ld = document.querySelector('script[type="application/ld+json"]');
-    const data = JSON.parse(ld.textContent);
-    data.name = cfg.ldName;
-    data.description = cfg.ldDescription;
-    data.url = cfg.canonical;
-    ld.textContent = JSON.stringify(data, null, 2);
-    // Per-language image alts
-    for (const [id, alt] of Object.entries(cfg.alts)) {
-      const el = document.getElementById(id);
-      if (el) el.setAttribute('alt', alt);
+const rootUrl = new URL('./', import.meta.url);
+const rootHtml = await fs.readFile(new URL('index.html', rootUrl), 'utf8');
+const browser = await openBrowser();
+try {
+  const page = await browser.newPage();
+  await page.setRequestInterception(true);
+  const entry = 'http://127.0.0.1/';
+  page.on('request', request => {
+    if (request.isNavigationRequest() && request.url() === entry && request.frame() === page.mainFrame()) {
+      return request.respond({ status: 200, contentType: 'text/html; charset=utf-8', body: rootHtml });
     }
-    // Drop the Clarity tags injected at runtime; the inline bootstrap in <head> re-injects
-    // them once on the live page, so baking them in here would double-load Clarity.
-    document.querySelectorAll('script[src*="clarity.ms"]').forEach((el) => el.remove());
-    // Reset runtime state so the page loads clean
-    document.querySelectorAll('.reveal.in').forEach((el) => el.classList.remove('in'));
-    document.querySelectorAll('#navMenu a.active').forEach((el) => el.classList.remove('active'));
-    const heroBg = document.getElementById('heroBg');
-    if (heroBg) heroBg.removeAttribute('style');
-    document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === 0));
-  }, lang, cfg);
-
-  let html = await page.content();
-  // The wh-list toggle reads LANG_DATA[currentLang]; point it at this page's language
-  html = html.replace("var currentLang = 'vi';", `var currentLang = '${lang}';`);
-  if (!html.includes(`var currentLang = '${lang}'`)) throw new Error('currentLang not patched for ' + lang);
-
-  const outDir = path.join(ROOT, cfg.dir);
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'index.html'), '<!DOCTYPE html>\n' + html.replace(/^<!DOCTYPE html>\s*/i, ''), 'utf8');
-  console.log(`built ${cfg.dir}/index.html (${(html.length / 1024).toFixed(0)}KB)`);
+    return request.abort();
+  });
+  const outputs = [];
+  for (const [lang, cfg] of Object.entries(LANGS)) {
+    await page.goto(entry, { waitUntil: 'domcontentloaded', timeout: 15000 });
+    await page.evaluate((lang, cfg) => {
+      setLang(lang);
+      document.querySelectorAll('[data-only-lang]').forEach(el => {
+        if (el.dataset.onlyLang !== lang) el.remove();
+        else el.removeAttribute('data-only-lang');
+      });
+      // The wording and values already published for these locales are retained.
+      const range = document.querySelector('[data-plan-range]');
+      if (range) {
+        range.removeAttribute('data-plan-range');
+        range.dataset.range = '3000-5000';
+        range.dataset.suffix = ' m²';
+      }
+      formatNumbers();
+      document.querySelectorAll('.lang-flag').forEach(a => {
+        if (a.classList.contains('active')) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      document.title = cfg.title;
+      document.querySelector('meta[name="description"]').content = cfg.description;
+      document.querySelector('link[rel="canonical"]').href = cfg.canonical;
+      document.querySelector('meta[property="og:title"]').content = cfg.ogTitle;
+      document.querySelector('meta[property="og:description"]').content = cfg.ogDescription;
+      document.querySelector('meta[property="og:url"]').content = cfg.canonical;
+      document.querySelector('meta[property="og:locale"]').content = cfg.ogLocale;
+      const ld = document.querySelector('script[type="application/ld+json"]');
+      const data = JSON.parse(ld.textContent);
+      data.name = cfg.ldName;
+      data.description = cfg.ldDescription;
+      data.url = cfg.canonical;
+      ld.textContent = JSON.stringify(data, null, 2);
+      for (const [id, alt] of Object.entries(cfg.alts)) {
+        const image = document.getElementById(id);
+        if (image) image.alt = alt;
+      }
+    }, lang, cfg);
+    const html = (await page.content()).replace(/^[\t ]+$/gm, '');
+    outputs.push([cfg.dir, '<!DOCTYPE html>\n' + html.replace(/^<!DOCTYPE html>\s*/i, '').trimEnd() + '\n']);
+  }
+  for (const [dir, html] of outputs) {
+    await fs.mkdir(new URL(dir + '/', rootUrl), { recursive: true });
+    await fs.writeFile(new URL(dir + '/index.html', rootUrl), html, 'utf8');
+    console.log('Built ' + fileURLToPath(new URL(dir + '/index.html', rootUrl)));
+  }
+} finally {
+  await browser.close();
 }
-
-await browser.close();
