@@ -10,12 +10,12 @@ const LANGS = {
     dir: 'en',
     canonical: `${SITE}/en/`,
     title: 'Factory for Lease in Bau Bang, Binh Duong (HCMC), Vietnam | Dat Viet Hai',
-    description: 'Ready-built factories for lease in Bau Bang, Binh Duong (HCMC), Vietnam – flexible sizes 3,000–5,424 m², full legal documents, fire safety certified, ready for handover. Contact us for a quote.',
+    description: 'Ready-built factories for lease in Bau Bang, Binh Duong (HCMC), Vietnam – flexible sizes {compactRange} m², full legal documents, fire safety certified, ready for handover. Contact us for a quote.',
     ogTitle: 'Factory for Lease in Bau Bang, Binh Duong – Dat Viet Hai',
-    ogDescription: 'Ready-built factories 3,000–5,424 m², full legal documents, ready for handover in Bau Bang, Binh Duong (HCMC), Vietnam.',
+    ogDescription: 'Ready-built factories {compactRange} m², full legal documents, ready for handover in Bau Bang, Binh Duong (HCMC), Vietnam.',
     ogLocale: 'en_US',
     ldName: 'Dat Viet Hai Industrial Cluster – Factory for Lease',
-    ldDescription: 'Ready-built factories for lease in Bau Bang, Binh Duong (HCMC), Vietnam – 10 units of 3,000–5,424 m², 55,000 m² total leasable area.',
+    ldDescription: 'Ready-built factories for lease in Bau Bang, Binh Duong (HCMC), Vietnam – {count} units of {compactRange} m², with a total built floor area of {built} m².',
     alts: {
       'img-overview': 'Master plan of Dat Viet Hai industrial cluster – factories for lease in Bau Bang, Binh Duong',
       'img-infra1': 'Aerial view of factories for lease – Dat Viet Hai, Bau Bang',
@@ -32,12 +32,12 @@ const LANGS = {
     dir: 'ja',
     canonical: `${SITE}/ja/`,
     title: 'ベトナムの貸工場 – ビンズオン省バウバン（ホーチミン市）| Đất Việt Hai',
-    description: 'ベトナム・ビンズオン省バウバン（ホーチミン市）の新築貸工場。面積3,000〜5,424㎡、法的書類完備、消防設備完備、即引き渡し可能。お見積りはお気軽にお問い合わせください。',
+    description: 'ベトナム・ビンズオン省バウバン（ホーチミン市）の新築貸工場。面積{compactRange}㎡、法的書類完備、消防設備完備、即引き渡し可能。お見積りはお気軽にお問い合わせください。',
     ogTitle: 'ベトナム貸工場 – バウバン・ビンズオン – Đất Việt Hai',
-    ogDescription: '新築工場3,000〜5,424㎡、法的書類完備、ベトナム・ビンズオン省バウバン（ホーチミン市）で即引き渡し可能。',
+    ogDescription: '新築工場{compactRange}㎡、法的書類完備、ベトナム・ビンズオン省バウバン（ホーチミン市）で即引き渡し可能。',
     ogLocale: 'ja_JP',
     ldName: 'Đất Việt Hai 工業団地 – 貸工場',
-    ldDescription: 'ベトナム・ビンズオン省バウバン（ホーチミン市）の新築貸工場 – 全10棟 3,000〜5,424㎡、総賃貸面積55,000㎡。',
+    ldDescription: 'ベトナム・ビンズオン省バウバン（ホーチミン市）の新築貸工場 – 全{count}棟 {compactRange}㎡、延べ床面積{built}㎡。',
     alts: {
       'img-overview': 'Đất Việt Hai工業団地の全体計画図 – バウバン（ビンズオン）の貸工場',
       'img-infra1': '空撮：バウバンの貸工場全景 – Đất Việt Hai',
@@ -54,12 +54,12 @@ const LANGS = {
     dir: 'zh-hant',
     canonical: `${SITE}/zh-hant/`,
     title: '越南廠房出租 – 平陽保邦（胡志明市）| Đất Việt Hai',
-    description: '越南平陽保邦全新廠房出租：面積 3,000–5,424 平方米，法律文件齊全，消防合規，隨時交付。歡迎聯繫獲取報價。',
+    description: '越南平陽保邦全新廠房出租：面積 {compactRange} 平方米，法律文件齊全，消防合規，隨時交付。歡迎聯繫獲取報價。',
     ogTitle: '越南廠房出租 – 平陽保邦 – Đất Việt Hai',
-    ogDescription: '全新廠房 3,000–5,424 平方米，法律文件齊全，位於越南平陽保邦（胡志明市），隨時可交付。',
+    ogDescription: '全新廠房 {compactRange} 平方米，法律文件齊全，位於越南平陽保邦（胡志明市），隨時可交付。',
     ogLocale: 'zh_TW',
     ldName: '越南 Đất Việt Hai 工業區 – 廠房出租',
-    ldDescription: '越南平陽保邦全新廠房出租 – 10 座廠房 3,000–5,424 平方米，總出租面積 55,000 平方米。',
+    ldDescription: '越南平陽保邦全新廠房出租 – {count} 座廠房 {compactRange} 平方米，總建築樓面面積 {built} 平方米。',
     alts: {
       'img-overview': '越南 Đất Việt Hai 工業區總體規劃圖 – 平陽保邦廠房出租',
       'img-infra1': '空拍圖：平陽保邦出租廠房全景 – Đất Việt Hai',
@@ -76,12 +76,12 @@ const LANGS = {
     dir: 'zh-hans',
     canonical: `${SITE}/zh-hans/`,
     title: '越南厂房出租 – 平阳保邦（胡志明市）| Đất Việt Hai',
-    description: '越南平阳保邦全新厂房出租：面积 3,000–5,424 平方米，法律文件齐全，消防合规，随时交付。欢迎联系获取报价。',
+    description: '越南平阳保邦全新厂房出租：面积 {compactRange} 平方米，法律文件齐全，消防合规，随时交付。欢迎联系获取报价。',
     ogTitle: '越南厂房出租 – 平阳保邦 – Đất Việt Hai',
-    ogDescription: '全新厂房 3,000–5,424 平方米，法律文件齐全，位于越南平阳保邦（胡志明市），随时可交付。',
+    ogDescription: '全新厂房 {compactRange} 平方米，法律文件齐全，位于越南平阳保邦（胡志明市），随时可交付。',
     ogLocale: 'zh_CN',
     ldName: '越南 Đất Việt Hai 工业区 – 厂房出租',
-    ldDescription: '越南平阳保邦全新厂房出租 – 10 座厂房 3,000–5,424 平方米，总出租面积 55,000 平方米。',
+    ldDescription: '越南平阳保邦全新厂房出租 – {count} 座厂房 {compactRange} 平方米，总建筑楼面面积 {built} 平方米。',
     alts: {
       'img-overview': '越南 Đất Việt Hai 工业区总体规划图 – 平阳保邦厂房出租',
       'img-infra1': '航拍图：平阳保邦出租厂房全景 – Đất Việt Hai',
@@ -114,33 +114,19 @@ try {
     await page.goto(entry, { waitUntil: 'domcontentloaded', timeout: 15000 });
     await page.evaluate((lang, cfg) => {
       setLang(lang);
-      document.querySelectorAll('[data-only-lang]').forEach(el => {
-        if (el.dataset.onlyLang !== lang) el.remove();
-        else el.removeAttribute('data-only-lang');
-      });
-      // The wording and values already published for these locales are retained.
-      const range = document.querySelector('[data-plan-range]');
-      if (range) {
-        range.removeAttribute('data-plan-range');
-        range.dataset.range = '3000-5000';
-        range.dataset.suffix = ' m²';
-      }
-      formatNumbers();
-      document.querySelectorAll('.lang-flag').forEach(a => {
-        if (a.classList.contains('active')) a.setAttribute('aria-current', 'page');
-        else a.removeAttribute('aria-current');
-      });
+      const figures = planFigures();
+      const withAreas = text => text.replace(/\{(compactRange|count|built)\}/g, (_, name) => figures[name]);
       document.title = cfg.title;
-      document.querySelector('meta[name="description"]').content = cfg.description;
+      document.querySelector('meta[name="description"]').content = withAreas(cfg.description);
       document.querySelector('link[rel="canonical"]').href = cfg.canonical;
       document.querySelector('meta[property="og:title"]').content = cfg.ogTitle;
-      document.querySelector('meta[property="og:description"]').content = cfg.ogDescription;
+      document.querySelector('meta[property="og:description"]').content = withAreas(cfg.ogDescription);
       document.querySelector('meta[property="og:url"]').content = cfg.canonical;
       document.querySelector('meta[property="og:locale"]').content = cfg.ogLocale;
       const ld = document.querySelector('script[type="application/ld+json"]');
       const data = JSON.parse(ld.textContent);
       data.name = cfg.ldName;
-      data.description = cfg.ldDescription;
+      data.description = withAreas(cfg.ldDescription);
       data.url = cfg.canonical;
       ld.textContent = JSON.stringify(data, null, 2);
       for (const [id, alt] of Object.entries(cfg.alts)) {

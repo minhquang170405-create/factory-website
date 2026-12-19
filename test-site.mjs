@@ -9,14 +9,48 @@ const references = [
   ['/', 'vi', 'vi'], ['/en/', 'en', 'en'], ['/ja/', 'ja', 'en'],
   ['/zh-hans/', 'zh-Hans', 'cn'], ['/zh-hant/', 'zh-Hant', 'tw'],
 ];
-const widths = [320, 360, 600, 768, 821, 900, 1024, 1100, 1216, 1440];
+const widths = [320, 360, 375, 390, 600, 601, 768, 821, 900, 961, 1024, 1100, 1216, 1217, 1440];
 const errors = [];
+
+// Read both the prerendered page and the live DOM. A second formatting pass
+// used to replace the translated thousands separators with Vietnamese ones.
+async function checkAreas(page, lang) {
+  const data = await page.evaluate(() => {
+    const text = selector => document.querySelector(selector).textContent;
+    const areas = Array.from(document.querySelectorAll('.wh-area'), el => +el.dataset.num);
+    return {
+      areas, count: Number(text('[data-plan-count]')), range: text('[data-plan-range]'),
+      why: text('[data-key="why3-d"]'), total: text('.wh-total'), built: text('#builtArea'),
+      note: text('.units-note'), example: text('.unit-area'),
+      meta: document.querySelector('meta[name="description"]').content,
+      og: document.querySelector('meta[property="og:description"]').content,
+      schema: JSON.parse(text('script[type="application/ld+json"]')).description
+    };
+  });
+  const format = new Intl.NumberFormat(lang).format;
+  const range = format(3456) + (lang === 'ja' ? '〜' : ' – ') + format(5424);
+  assert.equal(data.count, 10);
+  assert.equal(data.areas.length, data.count);
+  assert.equal(data.areas.reduce((sum, x) => sum + x, 0), 48240);
+  assert.equal(data.range, range + ' m²');
+  assert.ok(data.why.includes(range), data.why);
+  assert.ok(data.total.includes(format(48240)), data.total);
+  assert.match(data.note, /A1.*B2/);
+  assert.equal(data.example, format(3000) + ' m²');
+  assert.equal(data.built, format(55000) + ' m²');
+  for (const text of [data.meta, data.og, data.schema]) {
+    assert.ok(text.includes(range.replaceAll(' ', '')), text);
+  }
+  assert.ok(data.schema.includes(format(55000)), data.schema);
+}
+
 try {
   browser = await openBrowser();
   const page = await browser.newPage();
   page.on('pageerror', error => errors.push(error.message));
   await page.setRequestInterception(true);
   page.on('request', request => {
+    if (/clarity\.ms|googletagmanager\.com/.test(request.url())) errors.push('Local analytics request: ' + request.url());
     if (request.url().startsWith(preview.origin + '/') && request.resourceType() !== 'document' && new URL(request.url()).pathname.endsWith('.pdf')) return request.abort();
     return request.url().startsWith(preview.origin + '/') ? request.continue() : request.abort();
   });
@@ -40,7 +74,9 @@ try {
         return {
           lang: document.documentElement.lang,
           over: document.documentElement.scrollWidth > innerWidth,
-          nav: [...nav.querySelectorAll('a,button')].filter(visible).every(inside),
+          nav: [...nav.querySelectorAll('a,button')].filter(visible).every(inside)
+            && nav.offsetHeight <= 64
+            && (visible(document.querySelector('#navToggle')) || [...nav.querySelectorAll('a[href="#contact"]')].filter(visible).length === 1),
           navAtTop,
           topbar: Boolean(document.querySelector('.topbar')),
           contacts: contacts.every(el => el.closest('footer #footerContact') && visible(el) && inside(el) && clickable(el)),
@@ -56,6 +92,20 @@ try {
     }
     await page.setViewport({width:320,height:900});
     await page.goto(preview.origin + route, {waitUntil:'load'});
+    await checkAreas(page, lang);
+    const checkDisclosure = async (selector, open) => {
+      const state = await page.$eval(selector, button => {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        return [button.getAttribute('aria-expanded'), !!panel.getClientRects().length];
+      });
+      assert.deepEqual(state, [String(open), open], route + selector);
+    };
+    await checkDisclosure('#unitsBtn', false);
+    for (const [button, open] of [['#unitsBtn', true], ['#whListBtn', true], ['#whListBtn', false], ['#unitsBtn', false]]) {
+      await page.focus(button);
+      await page.keyboard.press('Enter');
+      await checkDisclosure(button, open);
+    }
     const checkActive = selector => page.$eval(selector, el => el === document.activeElement);
     await page.focus('#navToggle');
     await page.keyboard.press('Enter');
@@ -100,6 +150,7 @@ try {
 
     await page.setJavaScriptEnabled(false);
     await page.goto(preview.origin + route, {waitUntil:'load'});
+    await checkAreas(page, lang);
     const fallback = await page.evaluate(() => {
       const shown = el => !!el?.getClientRects().length && el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true});
       const hero = document.querySelector('#heroBg');
@@ -129,7 +180,7 @@ try {
   assert.deepEqual(errors, []);
   const svg = await readFile(new URL('./images/favicon.svg',import.meta.url),'utf8');
   assert.match(svg, /<svg\b/);
-  console.log('Passed: 50 viewport/locale combinations; footer-only phone/email and CTA, sticky nav, keyboard menu/language, warehouse deep link, photos with focus restoration, reduced motion, pause, JS-off across five locales.');
+  console.log('Passed:', widths.length * references.length, 'viewport/locale combinations; contacts, nav, keyboard, areas and metadata, toggles, warehouse deep link, photos, reduced motion, pause, JS-off and local analytics checks.');
 } finally {
   if (browser) await browser.close();
   await preview.close();

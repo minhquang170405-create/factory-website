@@ -22,7 +22,7 @@ if (['datviet2.info', 'www.datviet2.info'].includes(location.hostname)) {
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Factory for Lease in Bau Bang, Binh Duong (HCMC), Vietnam | Dat Viet Hai</title>
-<meta name="description" content="Ready-built factories for lease in Bau Bang, Binh Duong (HCMC), Vietnam – flexible sizes 3,000–5,424 m², full legal documents, fire safety certified, ready for handover. Contact us for a quote.">
+<meta name="description" content="Ready-built factories for lease in Bau Bang, Binh Duong (HCMC), Vietnam – flexible sizes 3,456–5,424 m², full legal documents, fire safety certified, ready for handover. Contact us for a quote.">
 <meta name="keywords" content="thuê xưởng, thuê xưởng Bình Dương, cho thuê nhà xưởng, thuê nhà xưởng Hồ Chí Minh, nhà xưởng Bàu Bàng, warehouse rental Bình Dương, warehouse for rent Ho Chi Minh, factory for lease Vietnam">
 <link rel="canonical" href="https://datviet2.info/en/">
 <link rel="alternate" hreflang="vi" href="https://datviet2.info/">
@@ -32,7 +32,7 @@ if (['datviet2.info', 'www.datviet2.info'].includes(location.hostname)) {
 <link rel="alternate" hreflang="zh-Hans" href="https://datviet2.info/zh-hans/">
 <link rel="alternate" hreflang="x-default" href="https://datviet2.info/">
 <meta property="og:title" content="Factory for Lease in Bau Bang, Binh Duong – Dat Viet Hai">
-<meta property="og:description" content="Ready-built factories 3,000–5,424 m², full legal documents, ready for handover in Bau Bang, Binh Duong (HCMC), Vietnam.">
+<meta property="og:description" content="Ready-built factories 3,456–5,424 m², full legal documents, ready for handover in Bau Bang, Binh Duong (HCMC), Vietnam.">
 <meta property="og:image" content="https://datviet2.info/images/og-cover.jpg">
 <meta property="og:url" content="https://datviet2.info/en/">
 <meta property="og:type" content="website">
@@ -43,7 +43,7 @@ if (['datviet2.info', 'www.datviet2.info'].includes(location.hostname)) {
   "@type": "LocalBusiness",
   "@id": "https://datviet2.info/#business",
   "name": "Dat Viet Hai Industrial Cluster – Factory for Lease",
-  "description": "Ready-built factories for lease in Bau Bang, Binh Duong (HCMC), Vietnam – 10 units of 3,000–5,424 m², 55,000 m² total leasable area.",
+  "description": "Ready-built factories for lease in Bau Bang, Binh Duong (HCMC), Vietnam – 10 units of 3,456–5,424 m², with a total built floor area of 55,000 m².",
   "keywords": "thuê xưởng, thuê xưởng Bình Dương, cho thuê nhà xưởng, thuê nhà xưởng Hồ Chí Minh, warehouse rental Bình Dương, warehouse for rent Ho Chi Minh",
   "url": "https://datviet2.info/en/",
   "telephone": "+84363798891",
@@ -348,7 +348,7 @@ h2.light { color: #1d2127; }
 .nav-logo-icon { width: 30px; height: 30px; flex-shrink: 0; display: block; }
 .nav-logo span { color: #e31e24; }
 .nav-cta {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
   background: #e31e24; color: #fff;
   font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
   text-transform: uppercase; padding: 9px 20px; border-radius: 3px;
@@ -364,6 +364,9 @@ h2.light { color: #1d2127; }
 .s-center .s-label::before { display: none; }
 
 /* Compact sticky navigation. */
+@media (width > 76em) {
+  #navMenu .compact-contact { display: none; }
+}
 @media (max-width: 76em) {
   nav { padding-inline: 24px; }
   nav:not(.ready) { position: static; flex-wrap: wrap; justify-content: center; }
@@ -532,6 +535,9 @@ h2.light { color: #1d2127; }
 .units-content { margin-top: 28px; }
 #units:not(.ready) :is(#unitsBtn,#whListBtn) { display: none; }
 #units.ready :is(.units-content, .wh-list-grid):not(.open) { display: none; }
+.units-note, .wh-total { color: #4d5359; text-align: center; font-size: .9rem; }
+.units-note { margin: 0 auto 20px; max-width: 680px; }
+.wh-total { grid-column: 1 / -1; font-weight: 700; padding-top: 8px; }
 .wh-item { background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 18px 10px; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
 .wh-item:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
 .wh-num { font-size: 1.5rem; font-weight: 800; color: #e31e24; }
@@ -656,7 +662,7 @@ nav.ready .nav-logo { min-width: 0; }
     <li><a href="#location" data-key="nav-location">Location</a></li>
     <li><a href="#legal" data-key="tab-legal">Legal</a></li>
     <li><a href="#units" data-key="nav-units">Available Units</a></li>
-    <li><a href="#contact" data-key="nav-contact">Contact</a></li>
+    <li class="compact-contact"><a href="#contact" data-key="nav-contact">Contact</a></li>
   </ul>
   <div class="nav-actions">
     <button type="button" class="lang-toggle" id="langToggle" aria-expanded="false" aria-controls="langFlags" data-aria="language" aria-label="Chọn ngôn ngữ">VN</button>
@@ -712,7 +718,7 @@ nav.ready .nav-logo { min-width: 0; }
     <div class="stat-col">
       <svg class="stat-ic" viewBox="0 0 24 24" fill="none" stroke="#e31e24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"></path></svg>
       <div class="stat-l" data-key="st-area">Factory size</div>
-      <div class="stat-v" data-range="3000-5000" data-suffix=" m²">3,000 – 5,000 m²</div>
+      <div class="stat-v" data-plan-range="">3,456 – 5,424 m²</div>
     </div>
     <div class="stat-col">
       <svg class="stat-ic" viewBox="0 0 24 24" fill="none" stroke="#e31e24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7M5.5 19a2 2 0 100-4 2 2 0 000 4zM18.5 19a2 2 0 100-4 2 2 0 000 4z"></path></svg>
@@ -741,8 +747,8 @@ nav.ready .nav-logo { min-width: 0; }
       <p data-key="about-p">Spanning 9 hectares in Bau Bang, HCMC, Dat Viet Hai offers synchronized infrastructure, a strategic location and an optimal investment environment for businesses.</p>
       <div class="about-stats">
         <div class="ab-item"><div class="ab-n">9</div><div class="ab-l" data-key="ov1">Hectares · Total area</div></div>
-        <div class="ab-item"><div class="ab-n" data-num="55000" data-suffix=" m²">55,000 m²</div><div class="ab-l" data-key="ov2">Total built floor area</div></div>
-        <div class="ab-item"><div class="ab-n">10</div><div class="ab-l" data-key="ov3">Modern factories</div></div>
+        <div class="ab-item"><div class="ab-n" id="builtArea" data-num="55000" data-suffix=" m²">55,000 m²</div><div class="ab-l" data-key="ov2">Total built floor area</div></div>
+        <div class="ab-item"><div class="ab-n" data-plan-count="">10</div><div class="ab-l" data-key="ov3">Modern factories</div></div>
         <div class="ab-item"><div class="ab-n">2026</div><div class="ab-l" data-key="ov4">Expected completion &amp; handover</div></div>
       </div>
     </div>
@@ -778,7 +784,7 @@ nav.ready .nav-logo { min-width: 0; }
       <div class="why-item">
         <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e31e24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></div>
         <div class="why-t" data-key="why3-t">Flexible &amp; diverse</div>
-        <div class="why-d" data-key="why3-d">Factories from 3,000 – 5,000 m², flexible to your needs, adjacent units can be combined.</div>
+        <div class="why-d" data-key="why3-d">Each factory covers 3,456 – 5,424 m². Adjacent units can be combined.</div>
       </div>
       <div class="why-item">
         <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e31e24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
@@ -892,6 +898,7 @@ nav.ready .nav-logo { min-width: 0; }
       <button type="button" class="dv-btn ghost" id="unitsBtn" data-key="units-btn-show" aria-expanded="false" aria-controls="unitsContent">Show available units ↓</button>
     </div>
     <div class="units-content" id="unitsContent">
+    <p class="units-note" data-key="units-note">A1 and B2 are example lease options. Their codes do not correspond to the site plan numbers. Please contact us to confirm size and availability.</p>
     <div class="units-grid reveal">
       <div class="unit-card">
         <div class="unit-img"><img id="img-unit1" src="/images/aerial1.webp" loading="lazy" alt="Factory for lease 3,000 m² in Bau Bang – Unit A1"></div>
@@ -932,6 +939,7 @@ nav.ready .nav-logo { min-width: 0; }
       <div class="wh-item"><div class="wh-num">08</div><div class="wh-lbl" data-key="wh-lbl">Warehouse</div><div class="wh-area" data-num="5424" data-suffix=" m²">5,424 m²</div></div>
       <div class="wh-item"><div class="wh-num">09</div><div class="wh-lbl" data-key="wh-lbl">Warehouse</div><div class="wh-area" data-num="3696" data-suffix=" m²">3,696 m²</div></div>
       <div class="wh-item"><div class="wh-num">10</div><div class="wh-lbl" data-key="wh-lbl">Warehouse</div><div class="wh-area" data-num="4896" data-suffix=" m²">4,896 m²</div></div>
+      <p class="wh-total" data-key="wh-total">Total area of the 10 factories on the site plan: 48,240 m²</p>
     </div>
     </div>
   </div>
@@ -1001,7 +1009,7 @@ nav.ready .nav-logo { min-width: 0; }
         <span class="foot-logo-t" data-key="brand-name">Modern Industrial Space</span>
       </a>
       <p data-key="foot-desc">Modern, flexible &amp; sustainable manufacturing space in Bau Bang, HCMC.</p>
-          </div>
+    </div>
     <div class="foot-links">
       <div class="foot-links-cols">
         <ul>
@@ -1013,7 +1021,7 @@ nav.ready .nav-logo { min-width: 0; }
             <a class="lang-flag" data-lang="cn" href="/zh-hans/" hreflang="zh-Hans" aria-label="简体中文" title="简体中文"><img class="lang-flag-img" src="/images/flag-cn.svg" data-lang="cn" alt="简体中文"><span class="lang-flag-text">CN</span></a>
             <a class="lang-flag" data-lang="tw" href="/zh-hant/" hreflang="zh-Hant" aria-label="繁體中文" title="繁體中文"><img class="lang-flag-img" src="/images/flag-tw.svg" data-lang="tw" alt="繁體中文"><span class="lang-flag-text">TW</span></a>
             <a class="lang-flag active" data-lang="en" href="/en/" hreflang="en" aria-label="English" title="English" aria-current="page"><img class="lang-flag-img" src="/images/flag-en.svg" data-lang="en" alt="English"><span class="lang-flag-text">EN</span></a>
-      <a class="lang-flag" data-lang="ja" href="/ja/" hreflang="ja" aria-label="日本語" title="日本語"><img class="lang-flag-img" src="/images/flag-ja.svg" data-lang="ja" alt="日本語"><span class="lang-flag-text">JP</span></a>
+            <a class="lang-flag" data-lang="ja" href="/ja/" hreflang="ja" aria-label="日本語" title="日本語"><img class="lang-flag-img" src="/images/flag-ja.svg" data-lang="ja" alt="日本語"><span class="lang-flag-text">JP</span></a>
             <a class="lang-flag" data-lang="vi" href="/" hreflang="vi" aria-label="Tiếng Việt" title="Tiếng Việt"><img class="lang-flag-img" src="/images/flag-vi.svg" data-lang="vi" alt="Tiếng Việt"><span class="lang-flag-text">VN</span></a>
           </li>
         </ul>
@@ -1060,11 +1068,12 @@ var LANG_DATA = {
     'about-eyebrow': 'Về dự án', 'about-h2': 'Không gian công nghiệp hiện đại Đất Việt Hai',
     'about-p': 'Với tổng diện tích 9 hecta tại Bàu Bàng, Thành phố Hồ Chí Minh, Đất Việt Hai mang đến hạ tầng đồng bộ, vị trí chiến lược và môi trường đầu tư tối ưu cho doanh nghiệp.',
     'ov1': 'Hecta · Tổng diện tích', 'ov2': 'Diện tích sàn xây dựng', 'ov3': 'Nhà xưởng hiện đại', 'ov4': 'Dự kiến hoàn thành &amp; bàn giao',
-    'about-video': 'Video giới thiệu dự án', 'about-video-sub': 'Khám phá Đất Việt Hai từ góc nhìn tổng thể',
     'why-eyebrow': 'Vì sao chọn Đất Việt Hai?', 'why-h2': 'Lợi thế vượt trội cho doanh nghiệp',
     'why1-t': 'Vị trí chiến lược', 'why1-d': 'Kết nối thuận tiện đến các cảng biển, sân bay và các khu công nghiệp trọng điểm.',
     'why2-t': 'Hạ tầng đồng bộ', 'why2-d': 'Hệ thống điện, nước, PCCC, xử lý nước thải được đầu tư hoàn chỉnh, sẵn sàng vận hành.',
-    'why3-t': 'Linh hoạt &amp; đa dạng', 'why3-d': 'Xưởng từ 3.000 – 5.000 m², linh hoạt theo nhu cầu, có thể ghép nhiều xưởng liền kề.',
+    'why3-t': 'Linh hoạt &amp; đa dạng', 'why3-d': 'Mỗi xưởng có diện tích {range} m². Có thể ghép nhiều xưởng liền kề.',
+    'units-note': 'A1 và B2 là phương án thuê tham khảo, không phải số thứ tự trên sơ đồ. Vui lòng liên hệ để xác nhận diện tích và tình trạng còn trống.',
+    'wh-total': 'Tổng diện tích {count} xưởng theo sơ đồ: {total} m²',
     'why4-t': 'Pháp lý minh bạch', 'why4-d': 'Hồ sơ pháp lý đầy đủ, sẵn sàng hỗ trợ nhà đầu tư hoàn tất thủ tục nhanh chóng.', 'why-btn': 'Xem chi tiết dự án →',
     'infra-eyebrow': 'Hạ tầng tiêu chuẩn', 'infra-h2': 'Hạ tầng kỹ thuật hoàn chỉnh',
     'infra1-t': 'Đường nội bộ rộng', 'infra1-d': 'Đường trục chính rộng rãi, xe container lưu thông dễ dàng.',
@@ -1103,11 +1112,12 @@ var LANG_DATA = {
     'about-eyebrow': 'Overview', 'about-h2': 'Dat Viet Hai Modern Industrial Space',
     'about-p': 'Spanning 9 hectares in Bau Bang, HCMC, Dat Viet Hai offers synchronized infrastructure, a strategic location and an optimal investment environment for businesses.',
     'ov1': 'Hectares · Total area', 'ov2': 'Total built floor area', 'ov3': 'Modern factories', 'ov4': 'Expected completion &amp; handover',
-    'about-video': 'Project introduction video', 'about-video-sub': 'Explore Dat Viet Hai from an overall perspective',
     'why-eyebrow': 'Why choose Dat Viet Hai?', 'why-h2': 'Outstanding advantages for businesses',
     'why1-t': 'Strategic location', 'why1-d': 'Convenient connections to seaports, airports and key industrial zones.',
     'why2-t': 'Synchronized infrastructure', 'why2-d': 'Complete power, water, fire protection and wastewater systems, ready to operate.',
-    'why3-t': 'Flexible &amp; diverse', 'why3-d': 'Factories from 3,000 – 5,000 m², flexible to your needs, adjacent units can be combined.',
+    'why3-t': 'Flexible &amp; diverse', 'why3-d': 'Each factory covers {range} m². Adjacent units can be combined.',
+    'units-note': 'A1 and B2 are example lease options. Their codes do not correspond to the site plan numbers. Please contact us to confirm size and availability.',
+    'wh-total': 'Total area of the {count} factories on the site plan: {total} m²',
     'why4-t': 'Transparent legal', 'why4-d': 'Complete legal documentation, ready to support investors with fast procedures.', 'why-btn': 'View project details →',
     'infra-eyebrow': 'Standard infrastructure', 'infra-h2': 'Complete technical infrastructure',
     'infra1-t': 'Wide internal roads', 'infra1-d': 'Spacious main roads, easy container truck circulation.',
@@ -1146,11 +1156,12 @@ var LANG_DATA = {
     'about-eyebrow': '概要', 'about-h2': 'Đất Việt Hai 現代的工業スペース',
     'about-p': 'ホーチミン市バウバンの9ヘクタールの敷地に、Đất Việt Haiは整備されたインフラ、戦略的立地、企業に最適な投資環境を提供します。',
     'ov1': 'ヘクタール · 総面積', 'ov2': '延べ床面積', 'ov3': '現代的工場', 'ov4': '完成・引き渡し予定',
-    'about-video': 'プロジェクト紹介動画', 'about-video-sub': 'Đất Việt Haiの全体像をご覧ください',
     'why-eyebrow': 'Đất Việt Haiが選ばれる理由', 'why-h2': '企業にとっての際立った優位性',
     'why1-t': '戦略的立地', 'why1-d': '港湾、空港、主要工業団地への便利な接続。',
     'why2-t': '整備されたインフラ', 'why2-d': '電力・給水・消防・排水処理を完備し、すぐに稼働可能。',
-    'why3-t': '柔軟で多様', 'why3-d': '3,000〜5,000㎡の工場をニーズに合わせて。隣接棟の組み合わせも可能。',
+    'why3-t': '柔軟で多様', 'why3-d': '各工場の面積は{range}㎡です。隣接する工場の一括賃借も可能です。',
+    'units-note': 'A1・B2は賃貸プランの一例で、配置図の棟番号とは異なります。面積と空き状況はお問い合わせください。',
+    'wh-total': '配置図に記載の工場{count}棟の合計面積：{total}㎡',
     'why4-t': '透明な法務', 'why4-d': '法的書類を完備し、迅速な手続きで投資家をサポート。', 'why-btn': 'プロジェクト詳細を見る →',
     'infra-eyebrow': '標準インフラ', 'infra-h2': '完備された技術インフラ',
     'infra1-t': '幅広い場内道路', 'infra1-d': '広々とした幹線道路でコンテナトラックも円滑に通行。',
@@ -1189,11 +1200,12 @@ var LANG_DATA = {
     'about-eyebrow': '關於專案', 'about-h2': 'Đất Việt Hai 現代工業空間',
     'about-p': 'Đất Việt Hai 位於胡志明市保邦，佔地 9 公頃，提供同步基礎設施、戰略區位及最佳投資環境。',
     'ov1': '公頃 · 總面積', 'ov2': '總建築樓面面積', 'ov3': '現代化廠房', 'ov4': '預計完工與交付',
-    'about-video': '專案介紹影片', 'about-video-sub': '從整體視角探索 Đất Việt Hai',
     'why-eyebrow': '為何選擇 Đất Việt Hai？', 'why-h2': '為企業帶來卓越優勢',
     'why1-t': '戰略區位', 'why1-d': '便捷連接港口、機場及重點工業區。',
     'why2-t': '同步基礎設施', 'why2-d': '電力、供水、消防、污水處理系統完善，隨時可運營。',
-    'why3-t': '靈活多元', 'why3-d': '廠房 3,000 – 5,000 m²，可依需求靈活調整，並可合併相鄰廠房。',
+    'why3-t': '靈活多元', 'why3-d': '每間廠房面積為 {range} 平方米，可合併租用相鄰廠房。',
+    'units-note': 'A1 和 B2 為租賃方案範例，並非平面圖上的廠房編號。請聯絡我們確認面積及空置情況。',
+    'wh-total': '平面圖上 {count} 間廠房的總面積：{total} 平方米',
     'why4-t': '法律透明', 'why4-d': '法律文件完整，隨時協助投資者快速完成手續。', 'why-btn': '查看專案詳情 →',
     'infra-eyebrow': '標準基礎設施', 'infra-h2': '完善的技術基礎設施',
     'infra1-t': '寬敞內部道路', 'infra1-d': '主幹道寬敞，貨櫃車通行順暢。',
@@ -1232,11 +1244,12 @@ var LANG_DATA = {
     'about-eyebrow': '关于项目', 'about-h2': 'Đất Việt Hai 现代工业空间',
     'about-p': 'Đất Việt Hai 位于胡志明市保邦，占地 9 公顷，提供同步基础设施、战略区位及最佳投资环境。',
     'ov1': '公顷 · 总面积', 'ov2': '总建筑楼面面积', 'ov3': '现代化厂房', 'ov4': '预计完工与交付',
-    'about-video': '项目介绍视频', 'about-video-sub': '从整体视角探索 Đất Việt Hai',
     'why-eyebrow': '为何选择 Đất Việt Hai？', 'why-h2': '为企业带来卓越优势',
     'why1-t': '战略区位', 'why1-d': '便捷连接港口、机场及重点工业区。',
     'why2-t': '同步基础设施', 'why2-d': '电力、供水、消防、污水处理系统完善，随时可运营。',
-    'why3-t': '灵活多元', 'why3-d': '厂房 3,000 – 5,000 m²，可按需求灵活调整，并可合并相邻厂房。',
+    'why3-t': '灵活多元', 'why3-d': '每间厂房面积为 {range} 平方米，可合并租用相邻厂房。',
+    'units-note': 'A1 和 B2 为租赁方案示例，并非平面图上的厂房编号。请联系我们确认面积及空置情况。',
+    'wh-total': '平面图上 {count} 间厂房的总面积：{total} 平方米',
     'why4-t': '法律透明', 'why4-d': '法律文件完整，随时协助投资者快速完成手续。', 'why-btn': '查看项目详情 →',
     'infra-eyebrow': '标准基础设施', 'infra-h2': '完善的技术基础设施',
     'infra1-t': '宽敞内部道路', 'infra1-d': '主干道宽敞，集装箱卡车通行顺畅。',
@@ -1267,18 +1280,37 @@ var LANG_DATA = {
 
 var LANG_HTML = { vi: 'vi', en: 'en', ja: 'ja', tw: 'zh-Hant', cn: 'zh-Hans' };
 var NUM_LOCALE = { vi: 'vi-VN', en: 'en-US', ja: 'ja-JP', tw: 'zh-Hant-TW', cn: 'zh-Hans-CN' };
-var currentLang = 'vi';
+var currentLang = Object.keys(LANG_HTML).find(key => LANG_HTML[key] === document.documentElement.lang) || 'vi';
 
-// Format numbers per locale so e.g. "3.000 m²" (vi) becomes "3,000 m²" (en/ja/zh).
+// Only the numbered buildings on the site plan count toward the warehouse total.
+// The built floor area and the two example lease options are separate figures.
+function planFigures() {
+  const areas = Array.from(document.querySelectorAll('#whListGrid .wh-area'), el => Number(el.dataset.num));
+  const format = new Intl.NumberFormat(NUM_LOCALE[currentLang]).format;
+  const min = format(Math.min(...areas));
+  const max = format(Math.max(...areas));
+  return {
+    count: areas.length,
+    range: min + (currentLang === 'ja' ? '〜' : ' – ') + max,
+    compactRange: min + (currentLang === 'ja' ? '〜' : '–') + max,
+    total: format(areas.reduce((sum, area) => sum + area, 0)),
+    built: format(Number(document.getElementById('builtArea').dataset.num))
+  };
+}
+
 function formatNumbers() {
-  var nf = new Intl.NumberFormat(NUM_LOCALE[currentLang] || 'en-US');
-  document.querySelectorAll('[data-num]').forEach(function(el) {
-    el.textContent = nf.format(+el.dataset.num) + (el.dataset.suffix || '');
+  const format = new Intl.NumberFormat(NUM_LOCALE[currentLang]).format;
+  document.querySelectorAll('[data-num]').forEach(el => {
+    el.textContent = format(Number(el.dataset.num)) + (el.dataset.suffix || '');
   });
-  document.querySelectorAll('[data-range]').forEach(function(el) {
-    var p = el.dataset.range.split('-');
-    el.textContent = nf.format(+p[0]) + ' – ' + nf.format(+p[1]) + (el.dataset.suffix || '');
-  });
+  const figures = planFigures();
+  document.querySelector('[data-plan-count]').textContent = figures.count;
+  document.querySelector('[data-plan-range]').textContent = figures.range + ' m²';
+  for (const key of ['why3-d', 'wh-total']) {
+    const template = LANG_DATA[currentLang][key];
+    document.querySelector('[data-key="' + key + '"]').textContent =
+      template.replace(/\{(range|count|total)\}/g, (_, name) => figures[name]);
+  }
 }
 
 function setLang(lang) {
@@ -1286,9 +1318,13 @@ function setLang(lang) {
   currentLang = lang;
   document.documentElement.lang = LANG_HTML[lang] || lang;
   document.querySelectorAll('.lang-flag').forEach(function(btn) {
-    btn.classList.toggle('active', btn.dataset.lang === lang);
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    if (active) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
   });
   document.querySelectorAll('[data-key]').forEach(function(el) {
+    if (el.dataset.key === 'why3-d' || el.dataset.key === 'wh-total') return;
     var t = LANG_DATA[lang][el.dataset.key];
     if (t !== undefined) el.innerHTML = t;
   });
